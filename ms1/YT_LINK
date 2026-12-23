@@ -1,0 +1,15 @@
+https://youtube.com/shorts/gTVE4YIRIco?is=ok9L2YsQutw2jFaZ
+For my Milestone 1: Bare-Metal Blinky demonstration, I will show that my
+code works on the hardware and explain how it controls the
+microcontroller. First, I will build my bare-metal CMSIS project with zero
+errors and flash it onto the Nucleo-F446RE board on my own. Once it is
+running, I will show that the on-board green LED (LD2 on PA5) blinks
+steadily at roughly 1 Hz with equal on and off times.
+Next, I will verify the setup in the debugger's Special Function Registers
+(SFR) view, confirming that RCC->AHB1ENR bit 0 is 1 (Port A clock
+enabled) and GPIOA->MODER bits 11:10 read 01 (PA5 set as an output).
+Then, I will walk through my main. c code: enabling the GPIOA clock first
+so register writes are not ignored, clearing and setting PA5 to push-pull
+output with no pull resistors (without disturbing the debugger pins PA13-
+PA14), and toggling LD2 inside the while (1) loop using GPIOA->BSRR
+and delay_ms(500)
